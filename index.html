@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Ledger — Client Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <span class="brand-name">Meridian</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search">
+          <svg viewBox="0 0 20 20" fill="none" width="15" height="15"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M17 17l-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="text" placeholder="Search…">
+        </div>
+        <button class="btn btn-primary" id="new-lead-btn">+ New lead</button>
+        <div class="avatar avatar-md" style="background:#2B6CB0">JR</div>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab is-active" data-view="pipeline">
+        <span class="tab-index">01</span> Pipeline
+      </button>
+      <button class="tab" data-view="clients">
+        <span class="tab-index">02</span> Clients
+      </button>
+      <button class="tab" data-view="tasks">
+        <span class="tab-index">03</span> Tasks
+        <span class="tab-badge" id="task-badge">4</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ============ MAIN SCROLLING CONTENT ============ -->
+  <main class="main">
+
+    <!-- ============ PIPELINE VIEW ============ -->
+    <section class="view" id="view-pipeline">
+      <div class="page-head">
+        <h1 class="page-title">Pipeline</h1>
+        <p class="page-sub">Scroll through every stage — click a row for detail, click a stage header to collapse it.</p>
+      </div>
+
+      <!-- Signature: stage meter -->
+      <div class="meter-block">
+        <div class="meter-bar" id="meter-bar"></div>
+        <div class="meter-legend" id="meter-legend"></div>
+      </div>
+
+      <div class="stat-strip" id="stat-strip"></div>
+
+      <div class="stage-list" id="stage-list"></div>
+    </section>
+
+    <!-- ============ CLIENTS VIEW ============ -->
+    <section class="view is-hidden" id="view-clients">
+      <div class="page-head">
+        <h1 class="page-title">Clients</h1>
+        <p class="page-sub">Every active account, ranked by how recently you've actually spoken to them.</p>
+      </div>
+      <div class="client-list" id="client-list"></div>
+    </section>
+
+    <!-- ============ TASKS VIEW ============ -->
+    <section class="view is-hidden" id="view-tasks">
+      <div class="page-head">
+        <h1 class="page-title">Tasks</h1>
+        <p class="page-sub">Follow-ups across the team, ordered by urgency.</p>
+      </div>
+      <div class="task-list" id="task-list"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Detail drawer -->
+<div class="drawer-backdrop" id="drawer-backdrop">
+  <aside class="drawer" id="drawer">
+    <button class="drawer-close" id="drawer-close">&times;</button>
+    <div id="drawer-content"></div>
+  </aside>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
