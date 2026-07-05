@@ -2,7 +2,7 @@
 
 A UI/UX prototype for a lightweight CRM built for small agencies and B2B service businesses. Designed and built as a self-contained, browser-ready front end — no build step, no dependencies to install.
 
-**[View live prototype →](index.html)** *(open directly in any browser)*
+**[View live prototype →](index.html)** 
 
 ---
 
